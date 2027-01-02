@@ -1,0 +1,17 @@
+{
+  "name": "Severity scale",
+  "description": "Five steps from minor to severe. Choosing one saves its number (1 to 5) to a whole-number Pega property. Read-only, it only shows the choice.",
+  "kind": "react",
+  "settings": [
+    { "key": "label", "label": "Label", "type": "text", "default": "How bad is the damage?" },
+    { "key": "lowest", "label": "Name of step 1", "type": "text", "default": "Minor" },
+    { "key": "highest", "label": "Name of step 5", "type": "text", "default": "Severe" },
+    { "key": "severity", "label": "Severity", "type": "property", "pegaType": "Integer", "default": "DamageSeverity" }
+  ],
+  "sample": { "severity": 3 },
+  "states": [
+    { "name": "Nothing chosen", "shows": "Five empty steps", "values": { "severity": "" } },
+    { "name": "Highest", "shows": "Step 5 chosen", "values": { "severity": 5 } },
+    { "name": "Read-only", "shows": "The choice, which cannot be changed", "values": { "severity": 2 }, "readOnly": true }
+  ]
+}

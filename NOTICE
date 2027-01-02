@@ -1,0 +1,27 @@
+Formfetti
+Copyright (c) 2026 Anuraag Pathivada. Licensed under the MIT License (see LICENSE).
+
+Formfetti is a design studio for Pega Constellation. It is not an official Pega product and is not made, endorsed
+or supported by Pegasystems. Pegasystems, Pega, and the Pega logo are trademarks or registered trademarks of
+Pegasystems Inc. and/or its affiliates. Pega Infinity, Constellation and Cosmos are names of Pegasystems products,
+used here only to describe what this software works with. All other trademarks are the property of their respective
+owners.
+
+The name "Formfetti" and the Formfetti logo are not covered by the MIT License. You may say that your work is based on
+Formfetti, but give a changed version its own name and logo, and do not suggest that it is made or endorsed by the author.
+
+This repository includes or uses third-party material under its own licence:
+
+- pega-runner/: based on Pega's Constellation React SDK (https://github.com/pegasystems/react-sdk),
+  Apache License 2.0. See pega-runner/LICENSE and pega-runner/THIRD-PARTY-NOTICES.
+- src/ai-look.ts: the "looks AI-made" checks are adapted from unslop by Damir Sokolovsky
+  (https://github.com/heydamir/unslop), CC BY 4.0.
+- The studio's interface fonts (src/fonts.css; served by the studio, the runners and the docs site), bundled from the
+  @fontsource-variable npm packages under the SIL Open Font License 1.1, full text in licenses/fonts-OFL-1.1.txt:
+  Geist and Geist Mono, Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font);
+  DM Sans, Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts);
+  Manrope, Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope).
+
+Not included, downloaded by each user from Pega under Pega's own terms: Pega's component builder and publish packages
+(npm, at publish time), Pega's component check, PCore/PConnect catalog and lint configs (from @pega/custom-dx-components,
+Cosmos License: for use with Pegasystems software only), and Pega's Infinity Authoring tool and its skills (at run time).

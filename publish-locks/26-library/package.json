@@ -1,0 +1,23 @@
+{
+  "name": "formfetti-library-build",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@pega/constellation-dx-components-build-utils": "2.0.18",
+    "@pega/cosmos-react-core": "9.25.1-38",
+    "@pega/cosmos-react-work": "9.25.1-38",
+    "@pega/cosmos-react-condition-builder": "9.25.1-38",
+    "@pega/cosmos-react-wss": "9.25.1-38",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-is": "18.3.1",
+    "styled-components": "5.3.11"
+  },
+  "overrides": {
+    "@babel/core": "^8.1.0",
+    "react": "18.3.1",
+    "glob": "^13.0.0",
+    "postcss": "^8.5.23"
+  },
+  "description": "Pega's library-mode build (DXCB 26.1.12's @pega/constellation-dx-components-build-utils) for Infinity 26.1.1; scripts/publish-packages.mjs libraryPackages."
+}

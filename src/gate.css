@@ -1,0 +1,21 @@
+/* The online sign-in page stands outside .studio, and shows before the studio's own files load: this
+   file is imported by main.tsx, never by App.tsx (tactile.css loads only after signing in). It follows the device's light or dark setting: nobody has chosen a studio mode before signing in. */
+html .gate { background: var(--c-bench); color: var(--c-ink); font-family: var(--c-font); }
+html .gate .gate-card { background: var(--c-panel); border-color: var(--c-line); box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .06); }
+html .gate :is(.gate-brand h1, .account-signin h3, .account-tabs button.active) { color: var(--c-ink); }
+html .gate :is(.gate-lead, .gate-wait, label, .field-label, .account-show, .account-note, .account-tabs button:not(.active), .account-hint:not(.warn), .account-agree, .account-terms-line, .account-or) { color: var(--c-2); }
+html .gate .account-tabs { border-color: var(--c-line); }
+html .gate .account-tabs button.active { border-bottom-color: var(--c-blue); }
+html .gate input:not([type=checkbox]) { background: var(--c-panel); color: var(--c-ink); border-color: var(--c-control); box-shadow: var(--c-well); }
+html .gate input::placeholder { color: var(--c-2); opacity: 1; }
+html .gate :is(button, a, input):focus-visible { outline: 2px solid var(--c-blue); outline-offset: 1px; }
+html .gate :is(.account-link, .gate-docs a, .account-agree a, .account-terms-line a) { color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-control); text-underline-offset: 2px; }
+html .gate .button.primary { background: var(--c-main); border: 1px solid var(--c-main-line); box-shadow: var(--c-main-shadow); color: var(--c-on-primary); }
+html .gate .button.primary:hover:not(:disabled) { background: var(--c-primary-hover); }
+html .gate .button.primary:disabled { opacity: 1; background: var(--c-hover); border-color: var(--c-line); box-shadow: none; color: var(--c-2); }
+@media (prefers-color-scheme: dark) {
+  html .gate {
+    --c-bench: #161719; --c-panel: #212226; --c-hover: #2C2D32; --c-ink: #EDEDED; --c-2: #B4B5BA; --c-line: #38393E; --c-control: #7A7B80;
+    --c-blue: #F0743C; --c-main: linear-gradient(#FFFFFF, #DDDDDA); --c-main-line: #C9C9C5; --c-main-shadow: none; --c-primary-hover: #FFFFFF; --c-on-primary: #1C1C1E; --c-well: none;
+  }
+}

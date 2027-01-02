@@ -1,0 +1,29 @@
+{
+  "name": "formfetti-runner-sdk26",
+  "private": true,
+  "description": "Pega Infinity 26.1 packages for the Formfetti runner (port 3503). The runner source and build tools live in the parent folder; only these packages differ from the 25.1 runner. Versions follow pegasystems/react-sdk release/26.1.10.",
+  "dependencies": {
+    "@pega/auth": "^0.2.45",
+    "@pega/constellationjs": "~26.1.0",
+    "@pega/cosmos-react-condition-builder": "^9.25.1-2",
+    "@pega/cosmos-react-core": "^9.25.1-2",
+    "@pega/cosmos-react-work": "^9.25.1-2",
+    "@pega/dx-component-builder-sdk": "~26.1.10",
+    "@pega/pcore-pconnect-typedefs": "~4.1.0",
+    "@pega/react-sdk-components": "~26.1.10",
+    "@pega/react-sdk-overrides": "~26.1.10",
+    "lodash.get": "^4.4.2",
+    "lodash.isequal": "^4.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router": "^7.8.1",
+    "styled-components": "^6.1.8"
+  },
+  "overrides": {
+    "serialize-javascript": "^7.0.3"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3"
+  }
+}

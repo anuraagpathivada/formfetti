@@ -1,0 +1,138 @@
+/* The new editor layout. Everything here is under
+   .layout-new, so the classic layout is untouched. Top bar, tabbed panels left and right, one toolbar attached to the
+   canvas, and Checks / Activity / API in a dock along the bottom. Sizes come from the shared scale (--ctl-h, --ctl-h-sm). */
+html .studio.layout-new { --rail-w: 0px; --status-h: 34px; }
+html .studio.layout-new, html .studio.layout-new.is-preview {
+  grid-template-rows: calc(var(--topbar-h) * var(--ui-zoom)) minmax(0, 1fr) auto calc(var(--status-h) * var(--ui-zoom));
+}
+html .studio.layout-new .statusbar { grid-row: 4; height: var(--status-h); padding: 0 12px 0 8px; gap: 16px; }
+html .studio.layout-new .status-path { justify-content: flex-start; flex: 1; }
+
+/* Top bar */
+html .studio.layout-new .topbar { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 0 12px 0 8px; display: flex; }
+html .studio.layout-new .workspace-heading { flex: 1; gap: 8px; }
+html .studio.layout-new .brand-mark { width: var(--ctl-h); height: var(--ctl-h); border-radius: 6px; }
+html .studio.layout-new .brand-mark:hover { background: var(--c-hover); }
+html .studio.layout-new .top-places { gap: 4px; display: flex; align-items: center; min-width: 0; }
+html .studio.layout-new .top-places button { display: flex; align-items: center; gap: 4px; height: var(--ctl-h); padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--c-body); font: 400 var(--fs-ui)/20px var(--c-font); white-space: nowrap; min-width: 0; cursor: pointer; }
+html .studio.layout-new .top-places { gap: 0; padding: 2px; border-radius: 8px; background: var(--c-hover); flex: none; }
+html .studio.layout-new .top-places button { height: var(--ctl-h-sm); flex: none; }
+html .studio.layout-new .top-name { display: flex; align-items: center; gap: 4px; min-width: 0; height: var(--ctl-h); margin-left: 8px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--c-ink); font: 600 var(--fs-ui)/20px var(--c-font); cursor: pointer; }
+html .studio.layout-new .top-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html .studio.layout-new .top-name:hover { background: var(--c-hover); }
+html .studio.layout-new .top-places button span { overflow: hidden; text-overflow: ellipsis; }
+html .studio.layout-new .top-places button:hover { background: var(--c-hover); color: var(--c-ink); }
+html .studio.layout-new .top-places button[aria-current] { background: var(--c-panel); font-weight: 500; color: var(--c-ink); }
+html .studio.layout-new .search-button { width: 176px; flex: none; }
+html .studio.layout-new .search-button .btn-label { flex: 1; text-align: left; }
+html .studio.layout-new .top-actions { gap: 8px; flex: none; }
+html .studio.layout-new .top-actions .avatar { width: 28px; height: 28px; margin: 0; flex: none; }
+html .studio.layout-new .avatar.signed-in { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-panel); }
+html .studio.layout-new .top-connect .status-dot { margin: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--c-deco); flex: none; }
+html .studio.layout-new .top-connect.on .status-dot { background: var(--c-green); }
+html .studio.layout-new .top-menu { position: relative; display: inline-flex; }
+
+/* Menus open under their button, inside the window */
+html .studio.layout-new .ui-size-menu { position: absolute; left: auto; right: 0; top: calc(100% + 6px); bottom: auto; zoom: 1; max-height: calc(100vh / var(--ui-zoom) - 72px); overflow-y: auto; }
+html .studio.layout-new .publish-menu { width: 264px; }
+html .studio.layout-new .publish-menu button { height: auto; padding: 8px; align-items: flex-start; }
+html .studio.layout-new .publish-menu button svg { margin-top: 1px; color: var(--c-body); flex: none; }
+html .studio.layout-new .publish-menu button span { width: auto; display: grid; gap: 2px; font-weight: 400; }
+html .studio.layout-new .publish-menu button :is(b, small) { padding: 0; margin: 0; font-size: var(--fs-ui); line-height: 16px; color: var(--c-ink); }
+html .studio.layout-new .publish-menu button b { font-weight: 500; }
+html .studio.layout-new .publish-menu button small { font-size: var(--fs-meta); color: var(--c-body); }
+
+/* Tabs on top of the side panels */
+html .studio.layout-new .side-tabs { display: flex; align-items: center; height: 40px; padding: 0 4px 0 12px; border-bottom: 1px solid var(--c-line); flex: none; }
+html .studio.layout-new .side-tabs .panel-tabs { flex: 1; min-width: 0; gap: 12px; padding: 0; margin: 0; border: 0; align-self: stretch; overflow-y: hidden; }
+html .studio.layout-new .side-tabs .panel-tabs button { height: 40px; margin: 0; font-size: var(--fs-ui); }
+html .studio.layout-new .library-scroll { padding-top: 8px; }
+html .studio.layout-new .right-body { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; }
+html .studio.layout-new :is(.right-body, .dock-body, .dock-panel)[hidden] { display: none; }
+html .studio.layout-new .right-body :is(.versions, .ai-assist) { padding: 12px; }
+html .studio.layout-new .right-body .version-commit { flex-wrap: wrap; }
+html .studio.layout-new .right-body .version-commit input { flex: 1 1 100%; }
+html .studio.layout-new .right-body .version-commit .button { margin-left: auto; }
+html .studio.layout-new .right-body .version-list { max-height: none; }
+html .studio.layout-new .right-body .version-list li { grid-template-columns: 10px minmax(0, 1fr); gap: 8px; align-items: start; }
+html .studio.layout-new .right-body .version-dot { margin-top: 4px; }
+html .studio.layout-new .right-body .version-actions { grid-column: 2; }
+html .studio.layout-new .right-body .field-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+html .studio.layout-new .right-body .ai-assist .modal-footer { position: static; margin: 0; padding: 12px 0 0; border: 0; background: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+html .studio.layout-new .right-body .ai-assist .modal-footer > span { flex: 1 1 100%; }
+html .studio.layout-new .right-body .ai-key-row .button { justify-self: end; }
+html .studio.layout-new .right-body .pega-group-head { flex-wrap: wrap; }
+
+html .studio.layout-new .right-body .deployment-disclaimer { padding: 8px 12px; font-size: var(--fs-meta); line-height: 20px; color: var(--c-ink); background: var(--c-canvas); border-color: var(--c-line); }
+html .studio.layout-new .right-body .deployment-disclaimer.pega-error { color: var(--c-red-text); }
+/* A floating panel closes with the button beside its tabs */
+html .studio.layout-new.inspector-floating .inspector-header .inspector-close { display: none; }
+
+html .studio.layout-new .ai-answer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+html .studio.layout-new .inspector-panel[hidden] { display: none; }
+/* The tabs inside a panel sit under its own tabs: chips, so the two levels do not look the same */
+html .studio.layout-new .library-scroll .panel-tabs { gap: 0; border: 0; padding: 0 8px; margin: 0 0 8px; }
+html .studio.layout-new .library-scroll .panel-tabs button { height: var(--ctl-h-sm); margin: 0; padding: 0 8px; border: 0; border-radius: 6px; font-size: var(--fs-meta); }
+html .studio.layout-new .library-scroll .panel-tabs button.active { background: var(--c-hover); font-weight: 500; }
+
+/* One toolbar, attached to the top of the canvas; notes about the screen come under it */
+html .studio.layout-new .canvas-toolbar { position: relative; order: -1; left: 0; right: 0; top: 0; height: 40px; flex: none; padding: 0 8px; background: var(--c-panel); border-bottom: 1px solid var(--c-line); }
+html .studio.layout-new .float-bar { border: 0; box-shadow: none; background: none; padding: 0; gap: 4px; }
+html .studio.layout-new :is(.case-strip, .lock-banner, .flow-bar) { margin: 8px 12px 0; }
+html .studio.layout-new .canvas-stage, html .studio.layout-new.is-preview .canvas-stage { padding: 24px; }
+html .studio.layout-new .preview-button { font-family: var(--c-font); }
+html .studio.layout-new .see-as button { white-space: nowrap; }
+html .studio.layout-new .preview-button.on { background: var(--c-hover); color: var(--c-ink); }
+
+/* Dock: its height is known to the panels that float over the canvas, so they end above it */
+html .studio.layout-new { --dock-h: 0px; }
+html .studio.layout-new:has(> .dock-panel:not([hidden])) { --dock-h: clamp(200px, 36vh, 420px); }
+html .studio.layout-new:has(> .dock-panel.api:not([hidden])) { --dock-h: 48vh; }
+/* A tested screen is shown in its four states: room for its fields, not only its title */
+html .studio.layout-new:has(> .dock-panel.checks:not([hidden]) .evidence-picture) { --dock-h: 60vh; }
+html .studio.layout-new .dock-tabs { display: flex; gap: 4px; flex: none; }
+html .studio.layout-new .dock-tabs button { display: flex; align-items: center; gap: 8px; height: var(--ctl-h-sm); padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--c-body); font: 500 var(--fs-meta)/16px var(--c-font); cursor: pointer; }
+html .studio.layout-new .dock-tabs button:hover { background: var(--c-hover); color: var(--c-ink); }
+html .studio.layout-new .dock-tabs button.active { background: var(--c-blue-soft); color: var(--c-ink); }
+html .studio.layout-new .dock-count { min-width: 16px; padding: 0 4px; border-radius: 8px; background: var(--c-amber); color: #2B1700; font: 500 var(--fs-meta)/16px var(--c-mono); text-align: center; }
+html .studio.layout-new .dock-count.bad { background: var(--c-red); color: #fff; }
+html .studio.layout-new .dock-panel { grid-column: 1 / -1; grid-row: 3; zoom: var(--ui-zoom); height: calc(var(--dock-h) / var(--ui-zoom)); display: flex; flex-direction: column; min-height: 0; background: var(--c-panel); border-top: 1px solid var(--c-line); position: relative; z-index: 45; }
+html .studio.layout-new .dock-head { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--c-line); flex: none; }
+html .studio.layout-new .dock-head h2 { margin: 0; font: 600 var(--fs-ui)/20px var(--c-font); color: var(--c-ink); }
+html .studio.layout-new .dock-head > span { color: var(--c-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html .studio.layout-new .dock-head .inspector-close { margin-left: auto; }
+html .studio.layout-new .dock-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; scrollbar-width: thin; }
+html .studio.layout-new .checks .dock-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); align-items: start; gap: 24px; padding: 12px 16px; }
+html .studio.layout-new .dock-body .audit-section { margin-top: 0; padding-top: 0; border-top: 0; }
+html .studio.layout-new .dock-head h2:focus { outline: 0; }
+html .studio.layout-new .activity-panel.docked { position: static; width: auto; flex: 1; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+
+@media (max-width: 1279px) {
+  html .studio.layout-new.inspector-floating .inspector-panel { bottom: calc((var(--status-h) * var(--ui-zoom) + var(--dock-h)) / var(--ui-zoom)); }
+  html .studio.layout-new .save-status { display: none; }
+  html .studio.layout-new :is(.save-status.save-error, .save-status.view-only) { display: inline-flex; }
+  html .studio.layout-new .save-status.view-only .save-text { display: inline; }
+}
+@media (max-width: 1023px) {
+  html .studio.layout-new .library-panel { bottom: calc((var(--status-h) * var(--ui-zoom) + var(--dock-h)) / var(--ui-zoom)); }
+  html .studio.layout-new .search-button { width: var(--ctl-h); }
+  html .studio.layout-new .top-connect { padding: 0 12px; }
+  html .studio.layout-new .top-connect .btn-label { display: none; }
+  html .studio.layout-new .status-meta { display: none; }
+}
+@media (max-width: 767px) {
+  /* Search holds everything the phone bar has no room for: connect, AI, help, account */
+  html .studio.layout-new .topbar { gap: 8px; padding: 0 8px 0 4px; }
+  html .studio.layout-new .workspace-heading { gap: 0; }
+  html .studio.layout-new .brand-mark { display: grid; }
+  html .studio.layout-new .top-actions { gap: 4px; }
+  html .studio.layout-new .top-actions :is(.top-connect, .top-ai, .avatar, [data-menu-button="help"]) { display: none; }
+  html .studio.layout-new .canvas-stage, html .studio.layout-new.is-preview .canvas-stage { padding: 12px 8px; }
+  html .studio.layout-new .canvas-toolbar { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; justify-content: flex-start; }
+  /* The bar scrolls sideways: its right edge fades so that shows */
+  html .studio.layout-new .canvas-toolbar { mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  html .studio.layout-new .canvas-toolbar::after { content: ''; flex: 0 0 20px; }
+  html .studio.layout-new .float-bar { flex: none; }
+  html .studio.layout-new .checks .dock-body { grid-template-columns: minmax(0, 1fr); }
+  html .studio.layout-new .status-path { display: none; }
+}

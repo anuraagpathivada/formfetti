@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs the pre-push checks (scripts/pre-push.mjs). Turned on per clone with `npm run hooks:install`.
+exec node "$(git rev-parse --show-toplevel)/scripts/pre-push.mjs"

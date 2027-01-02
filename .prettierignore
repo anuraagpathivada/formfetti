@@ -1,0 +1,10 @@
+# Prettier is not run over the existing code (it would rewrite almost every file); npm run format:check checks only
+# files added on the current branch. Generated and vendored files are never formatted.
+dist
+node_modules
+pega-runner
+docs
+.pega-vendor
+.publish-modules
+src/runtime/studio-*-source.ts
+package-lock.json

@@ -1,0 +1,52 @@
+# The image holds only the studio's own source: no dependencies (installed on first start into a volume), no Pega
+# packages, no build output, no secrets, no local state.
+**/node_modules
+.publish-modules
+.pega-vendor
+.studio-*
+.vercel*
+.video
+dist
+logs
+.env
+.env.*
+!.env.example
+*.zip
+.git
+.claude
+pega-runner/dist*
+pega-runner/sdk26/dist*
+# Private working data of the owner's copy (codebase review 2026-12-23): database dumps, the browser-storage
+# migration, feedback and live-run records, internal QA and review notes, the demo-video scripts (they name the Pega
+# host), and review briefs. Build a published image only from the public tree.
+.db-backups
+migration
+.feedback
+.release-runs
+.workflow-*
+docs/qa
+docs/history.md
+docs/backlog.md
+scripts/video
+scripts/qa-*
+scripts/b08
+scripts/h3
+brief-*.md
+# The same private paths as scripts/check-leaks.mjs PRIVATE_PATHS (Fable review 2026-12-23).
+CLAUDE.md
+AGENTS.md
+.github/copilot-instructions.md
+docs/security
+docs/ux
+docs/*plan*.md
+docs/operations.md
+docs/product-direction.md
+docs/pega-docs-coverage.md
+scripts/pega-versions-nightly.mjs
+scripts/snapshot-templates.ts
+server/fake-authoring-tool.mjs
+src/authoring-app.test.ts
+src/redesign-guard.test.ts
+screens/mine
+redesigns/mine
+components/mine

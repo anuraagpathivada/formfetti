@@ -1,0 +1,88 @@
+/* The tactile look. Loaded last: colours come from the tokens in chrome.css,
+   this file only says which things look pressable (raised), which are filled in (a shallow well) and what stays flat.
+   Black = the next step, burnt orange = what is selected. Nothing here reaches a design, an export or Pega. */
+
+/* Behind the page: the workbench, with a faint drawing grid */
+html .studio .canvas-stage, html .studio.is-preview .canvas-stage {
+  position: relative; background: var(--c-bench);
+  background-image: linear-gradient(var(--c-grid) 1px, transparent 1px), linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size: 16px 16px; background-attachment: local;
+}
+html .studio.is-preview .canvas-stage { background-image: none; }
+
+/* Raised: buttons and part tiles */
+html .studio .button:not(.ghost, .danger, .primary):not(:disabled) { background: var(--c-raise); border: 1px solid var(--c-raise-line); box-shadow: var(--c-raise-shadow); color: var(--c-ink); }
+html .studio .button:not(.ghost, .danger, .primary):hover:not(:disabled) { background: var(--c-hover); }
+html .studio :is(.button.primary, .top-publish):not(:disabled) { background: var(--c-main); border: 1px solid var(--c-main-line); box-shadow: var(--c-main-shadow); color: var(--c-on-primary); }
+html .studio :is(.button.primary, .top-publish):hover:not(:disabled) { background: var(--c-primary-hover); border-color: var(--c-main-line); }
+html .studio :is(.button, .picture-tile):active:not(:disabled) { transform: scale(.98); box-shadow: none; }
+html .studio .button { border-radius: var(--ctl-radius); }
+html .studio .picture-tile { border: 1px solid var(--c-raise-line); background: var(--c-raise); box-shadow: var(--c-raise-shadow); }
+html .studio .picture-tile:hover { border-color: var(--c-control); }
+html .studio .more-tile { background: none; box-shadow: none; color: var(--c-ink); }
+html .studio .part-picture { --c-blue: var(--c-ink); --c-blue-text: var(--c-ink); --c-blue-soft: var(--c-control-soft); --purple: var(--c-ink); --purple-soft: var(--c-control-soft); }
+html .studio .float-bar { border: 1px solid var(--c-raise-line); border-radius: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+
+/* Wells: things you fill in */
+html .studio :is(.inspector-panel, .library-panel, .modal) :is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), select, textarea):not(:focus) { box-shadow: var(--c-well); }
+
+/* Flat: where you are is said by weight and one mark, not by a coloured box */
+html .studio :is(.rail-active, .rail-active .rail-label), html .studio .pane-section-head.open .pane-section-title { color: var(--c-ink); }
+html .studio .property-section.basics-first { background: none; }
+html .studio .inspector-header .selected-type-icon { background: var(--c-hover); color: var(--c-ink); }
+html .studio .inspector-chip { background: var(--c-hover); }
+html .studio .inspector-chip:hover, html .studio .recent-chip:hover, html .studio .section-card:hover { border-color: var(--c-control); }
+html .studio .sheet-steps li { background: none; }
+html .studio .sheet-steps li.current { background: var(--c-hover); color: var(--c-ink); }
+html .studio .sheet-steps li.current span, html .studio .publish-steps li.current i { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-primary); }
+html .studio .journey-step.current b { color: var(--c-ink); }
+/* Links and small text buttons are ink with an underline: orange is kept for the selection. */
+html .studio :is(.link-button, .fs-link, .case-strip-link, .docs-helper-answer a, .kit-detail a, .dx-explained a, .gate-docs a) { color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-control); text-underline-offset: 2px; }
+html .studio :is(.pt-details > summary, .export-files > summary, .dx-explained details summary, .template-category, .fs-add, .fs-add-stage, .design-place, .case-values-use, .reset-size, .help-tip-button, button.section-tag, .home-carry-label, .fs-versions-chip, .overview-views .studio-form) { color: var(--c-body) !important; }
+html .studio :is(.help-tip-button, .link-button, .fs-link, .case-strip-link):hover { color: var(--c-ink); }
+html .studio .case-strip { border-color: var(--c-line); }
+html .studio .case-values-chip { background: var(--c-hover); }
+html .studio .case-values-chip > svg { color: var(--c-body); }
+
+/* Dropping a part: the line shows exactly where it lands */
+html .studio .canvas-node.drop-over { outline: 2px dashed var(--c-blue) !important; }
+html .studio .canvas-node.drop-left { box-shadow: inset 3px 0 0 var(--c-blue), -3px 0 0 var(--c-blue) !important; }
+html .studio .canvas-node.drop-right { box-shadow: inset -3px 0 0 var(--c-blue), 3px 0 0 var(--c-blue) !important; }
+html .studio .canvas-node.drop-top { box-shadow: 0 -5px 0 -1px var(--c-blue) !important; }
+html .studio .canvas-node.drop-bottom { box-shadow: 0 5px 0 -1px var(--c-blue) !important; }
+
+/* Working on the page (src/CanvasTools.tsx) */
+html .studio .part-bar { position: absolute; z-index: 20; display: flex; align-items: center; gap: 2px; width: max-content; padding: 4px; border: 1px solid var(--c-raise-line); border-radius: 12px; background: var(--c-panel); box-shadow: var(--c-shadow-3); }
+html .studio .part-bar button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: var(--ctl-h-sm); height: var(--ctl-h-sm); padding: 0 4px; border: 0; border-radius: 6px; background: none; color: var(--c-ink); font: 500 var(--fs-meta)/16px var(--c-font); cursor: pointer; }
+html .studio .part-bar button:hover { background: var(--c-hover); }
+html .studio .part-bar button[aria-pressed=true] { background: var(--c-blue-soft); color: var(--c-blue-text); }
+html .studio .part-bar .part-grab { cursor: grab; color: var(--c-2); }
+html .studio .insert-line { position: absolute; z-index: 18; height: 2px; border-radius: 1px; background: var(--c-blue); pointer-events: none; }
+html .studio .insert-line.vertical { width: 2px; height: auto; }
+html .studio .part-bar.is-dragging { opacity: 0; }
+html .studio .insert-line button { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; margin: -12px 0 0 -12px; border: 0; border-radius: 50%; background: var(--c-blue-text); color: #fff; cursor: pointer; pointer-events: auto; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+:root[data-studio-theme=dark] .studio .insert-line button { color: #1C1C1E; }
+html .studio .insert-line.aside:not(.vertical) button { left: 25%; }
+html .studio .insert-menu { position: absolute; z-index: 21; padding: 8px; border: 1px solid var(--c-raise-line); border-radius: 12px; background: var(--c-panel); box-shadow: var(--c-shadow-3); font: 400 var(--fs-meta)/16px var(--c-font); color: var(--c-ink); }
+html .studio .insert-search { display: flex; align-items: center; gap: 8px; height: var(--ctl-h); padding: 0 8px; border: 1px solid var(--c-control); border-radius: var(--ctl-radius); background: var(--c-panel); }
+html .studio .insert-search:focus-within { border-color: var(--c-blue); box-shadow: 0 0 0 1px var(--c-blue); }
+html .studio .insert-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0 !important; background: none; color: inherit; font: inherit; }
+html .studio .insert-menu ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-height: 232px; margin: 8px 0 0; padding: 0; overflow-y: auto; scrollbar-width: thin; }
+html .studio .insert-menu li button { width: 100%; min-height: var(--ctl-h-sm); padding: 4px 8px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+html .studio .insert-menu li button:hover { background: var(--c-hover); }
+html .studio .insert-menu p { margin: 8px; color: var(--c-2); }
+html .studio .page-text { position: absolute; z-index: 22; max-width: calc(100% - 16px); margin: 0; padding: 2px 4px; border: 0; border-radius: 4px; outline: 2px solid var(--c-blue) !important; background: var(--sc-card, #fff); resize: none; overflow: hidden; field-sizing: content; }
+@media (prefers-reduced-motion: reduce) { html .studio :is(.button, .picture-tile):active { transform: none; } }
+
+/* The part's actions in the pane: plain icons, as in the toolbar on the page */
+html .studio .inspector-actions button { border-color: transparent; background: none; box-shadow: none; }
+html .studio .inspector-actions button:hover:not(:disabled) { background: var(--c-hover); color: var(--c-ink); }
+
+/* A light page in the dark studio: marks drawn on the page keep the light colours, so they can be read on it. */
+:root[data-studio-theme=dark] .studio .canvas-sheet:not(.theme-dark) { --c-panel: #FFFFFF; --c-canvas: #F4F4F2; --c-hover: #EFEFED; --c-line: #DADAD7; --c-ink: #1C1C1E; --c-body: #4A4A4D; --c-2: #626264; --c-blue: #C2410C; --c-blue-text: #A8380A; --c-blue-soft: #FBE3D6; --c-pega: #076BC9; --c-pega-text: #0A5CAB; --c-pega-wash: #EAF3FC; }
+:root[data-studio-theme=dark] .studio .canvas-sheet:not(.theme-dark) .selection-label { color: #FFFFFF; }
+html .studio .checks-gate .pega-group-head b { color: #FFFFFF; }
+/* The old sheet left 14px under this line of text, which lifted it off the row of icons. */
+html .studio .inspector-actions .structure-info { margin-bottom: 0; }
+/* The rail's words need their width in a narrow window too. */
+@media (max-width: 767px) { html .studio { --rail-w: 56px; } }

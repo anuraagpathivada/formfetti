@@ -1,0 +1,61 @@
+name: Windows
+# The studio is used heavily on Windows: the same checks plus the runner, the real DPAPI key store and both dev servers.
+# Windows minutes count double, so this runs weekly, on demand (Actions → Windows → Run workflow) and when a push changes
+# what behaves differently on Windows: the launcher, the key store, the publish workspace and bundler, packages, Node.
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/dev.mjs'
+      - 'scripts/smoke-dev.mjs'
+      - 'scripts/install-publish-packages.mjs'
+      - 'scripts/publish-lock.mjs'
+      - 'scripts/verify-publish-local.ts'
+      - 'src/secret-store.ts'
+      - 'server/publish-workspace.ts'
+      - 'pega-runner/scripts/**'
+      - 'pega-runner/webpack.config.js'
+      - 'publish-locks/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'pega-runner/package.json'
+      - 'pega-runner/package-lock.json'
+      - 'pega-runner/sdk26/package.json'
+      - 'pega-runner/sdk26/package-lock.json'
+      - '.nvmrc'
+      - '.github/workflows/windows.yml'
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            pega-runner/package-lock.json
+            pega-runner/sdk26/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: pega-runner
+      - run: npm ci
+        working-directory: pega-runner/sdk26
+      # Pega's packages for the publisher: on CI its sandbox tests run, never skipped (server/publish-guard.test.ts).
+      - run: npm run setup:publish
+      # Unit tests (incl. the real Windows DPAPI round trip), type-check and production build.
+      - run: npm run check
+      - run: npm run test:runner
+      # npm start on Windows: studio + both runners (25.1, 26.1) compile and serve, then the process tree is stopped.
+      - run: node scripts/smoke-dev.mjs all
+      # Publish to Pega's local bundling path on Windows: the workspace junction, the bundler and its cleanup.
+      - run: node --experimental-strip-types scripts/verify-publish-local.ts 26

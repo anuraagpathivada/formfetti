@@ -1,0 +1,29 @@
+{
+  "name": "studio-publish-25",
+  "private": true,
+  "dependencies": {
+    "@pega/cosmos-react-condition-builder": "8.21.9-37",
+    "@pega/cosmos-react-core": "8.21.9-37",
+    "@pega/cosmos-react-work": "8.21.9-37",
+    "@pega/dx-component-builder-sdk": "25.1.18",
+    "@pega/pcore-pconnect-typedefs": "4.1.4",
+    "@pega/tsconfig": "0.16.3",
+    "@tailwindcss/node": "4.3.3",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@types/styled-components": "5.1.36",
+    "eslint": "9.27.0",
+    "eslint-plugin-import": "2.31.0",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "eslint-plugin-sonarjs": "0.23.0",
+    "prettier": "3.6.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-is": "18.3.1",
+    "styled-components": "5.3.11",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.5.4",
+    "typescript-eslint": "8.32.1"
+  }
+}

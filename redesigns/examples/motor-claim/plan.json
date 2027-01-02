@@ -1,0 +1,48 @@
+{
+  "stamp": "46749cb2e366c284",
+  "about": "Every screen asks for the essentials first and leaves notes for last. Money has the same place wherever it appears, and what people only read stands apart from what they decide. Check the cover stays as it is: it is short and already in order.",
+  "screens": [
+    {
+      "id": "report-the-incident",
+      "why": "The policy and the facts come first, side by side. The injury question sits with its follow-up, which shows only after a yes.",
+      "sections": [
+        { "name": "Policy and incident", "columns": 2, "parts": ["p1", "p2", "p3", "p4"] },
+        { "name": "In your own words", "columns": 1, "parts": ["p7"] },
+        { "name": "Injuries", "columns": 1, "parts": ["p5", "p6"] }
+      ]
+    },
+    {
+      "id": "add-contact-details",
+      "why": "Who you are, then how to reach you.",
+      "sections": [
+        { "name": "Your name", "columns": 1, "parts": ["p1"] },
+        { "name": "How to reach you", "columns": 2, "parts": ["p2", "p3", "p4"] }
+      ]
+    },
+    {
+      "id": "assess-the-damage",
+      "why": "What is damaged comes before what it costs. The two costs are what the approver looks for, so they stand together.",
+      "sections": [
+        { "name": "Vehicle and damage", "columns": 1, "parts": ["p1", "p2"] },
+        { "name": "Repair estimate", "columns": 2, "parts": ["p3", "p4"] },
+        { "name": "Time and notes", "columns": 1, "parts": ["p5", "p6"] }
+      ]
+    },
+    {
+      "id": "approve-the-claim",
+      "why": "The two amounts to read come first, then the decision.",
+      "sections": [
+        { "name": "Repair estimate", "columns": 2, "parts": ["p1", "p2"] },
+        { "name": "Your decision", "columns": 1, "parts": ["p3", "p4"] }
+      ]
+    },
+    {
+      "id": "arrange-the-payment",
+      "why": "Who gets the money, then when and under which reference.",
+      "sections": [
+        { "name": "Who to pay", "columns": 1, "parts": ["p1", "p2"] },
+        { "name": "Payment", "columns": 2, "parts": ["p3", "p4"] }
+      ]
+    }
+  ]
+}

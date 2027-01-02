@@ -1,0 +1,360 @@
+{
+  "format": "formfetti-redesign-brief-1",
+  "stamp": "46749cb2e366c284",
+  "caseType": "Motor claim (sample)",
+  "kits": [
+    {
+      "id": "kit-pega-cosmos",
+      "name": "Pega Cosmos",
+      "about": "Pega’s own Constellation look: Cosmos blue, Roboto Flex, 4px corners."
+    },
+    {
+      "id": "kit-hairline",
+      "name": "Hairline",
+      "about": "Near-white page, one ink tone, hairlines before shadows, Geist type."
+    },
+    {
+      "id": "kit-midnight-lavender",
+      "name": "Midnight lavender",
+      "about": "Near-black, minimal, one lavender accent, compact."
+    },
+    {
+      "id": "kit-fintech-indigo",
+      "name": "Fintech indigo",
+      "about": "Deep navy ink, indigo actions, light headings, tabular numbers."
+    },
+    {
+      "id": "kit-enterprise-square",
+      "name": "Enterprise square",
+      "about": "Flat, square, white and charcoal with one blue; dense forms."
+    },
+    {
+      "id": "kit-gallery",
+      "name": "Gallery",
+      "about": "Quiet chrome, generous space, one action blue, rounded."
+    },
+    {
+      "id": "kit-paper",
+      "name": "Paper",
+      "about": "Warm off-white page, white cards, heavy headings, one blue."
+    },
+    {
+      "id": "kit-marketplace-coral",
+      "name": "Marketplace coral",
+      "about": "White, friendly, one coral accent, 8px controls, soft hover."
+    },
+    {
+      "id": "kit-night-studio",
+      "name": "Night studio",
+      "about": "Near-black content-first, green actions, pills and circles."
+    },
+    {
+      "id": "kit-editorial-cream",
+      "name": "Editorial cream",
+      "about": "Warm cream canvas, serif headings, coral actions."
+    },
+    {
+      "id": "kit-infrastructure",
+      "name": "Infrastructure",
+      "about": "Black, technical and confident; charcoal surfaces, one blue."
+    }
+  ],
+  "screens": [
+    {
+      "id": "report-the-incident",
+      "stage": "Report",
+      "step": "Report the incident",
+      "kind": "create",
+      "parts": [
+        {
+          "id": "p1",
+          "kind": "input",
+          "label": "Policy number",
+          "property": "PolicyNumber",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p2",
+          "kind": "date",
+          "label": "Date of the incident",
+          "property": "IncidentDate",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p3",
+          "kind": "select",
+          "label": "What happened",
+          "property": "IncidentType",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p4",
+          "kind": "input",
+          "label": "Where it happened",
+          "property": "IncidentLocation",
+          "required": false,
+          "group": "g0"
+        },
+        {
+          "id": "p5",
+          "kind": "radio",
+          "label": "Was anyone injured?",
+          "property": "AnyoneInjured",
+          "required": true,
+          "group": "g0",
+          "wide": true
+        },
+        {
+          "id": "p6",
+          "kind": "textarea",
+          "label": "Who was injured, and how",
+          "property": "InjuryDetails",
+          "required": false,
+          "group": "g0",
+          "wide": true,
+          "dependsOn": [
+            "AnyoneInjured"
+          ]
+        },
+        {
+          "id": "p7",
+          "kind": "textarea",
+          "label": "Describe the incident",
+          "property": "IncidentDescription",
+          "required": true,
+          "group": "g0",
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "add-contact-details",
+      "stage": "Report",
+      "step": "Add contact details",
+      "kind": "assignment",
+      "parts": [
+        {
+          "id": "p1",
+          "kind": "input",
+          "label": "Full name",
+          "property": "ContactName",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p2",
+          "kind": "input",
+          "label": "Phone number",
+          "property": "ContactPhone",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p3",
+          "kind": "input",
+          "label": "Email address",
+          "property": "ContactEmail",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p4",
+          "kind": "radio",
+          "label": "How should we contact you?",
+          "property": "PreferredContact",
+          "required": false,
+          "group": "g0",
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "check-the-cover",
+      "stage": "Assess",
+      "step": "Check the cover",
+      "kind": "assignment",
+      "parts": [
+        {
+          "id": "p1",
+          "kind": "input",
+          "label": "Policy holder",
+          "property": "PolicyHolder",
+          "required": false,
+          "group": "g0",
+          "readOnly": true
+        },
+        {
+          "id": "p2",
+          "kind": "select",
+          "label": "Type of cover",
+          "property": "CoverType",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p3",
+          "kind": "checkbox",
+          "label": "The policy covers this incident",
+          "property": "CoverConfirmed",
+          "required": false,
+          "group": "g0",
+          "wide": true
+        },
+        {
+          "id": "p4",
+          "kind": "textarea",
+          "label": "Notes",
+          "property": "CoverNotes",
+          "required": false,
+          "group": "g0",
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "assess-the-damage",
+      "stage": "Assess",
+      "step": "Assess the damage",
+      "kind": "assignment",
+      "parts": [
+        {
+          "id": "p1",
+          "kind": "input",
+          "label": "Vehicle registration",
+          "property": "VehicleRegistration",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p2",
+          "kind": "radio",
+          "label": "Damage severity",
+          "property": "DamageSeverity",
+          "required": true,
+          "group": "g0",
+          "wide": true
+        },
+        {
+          "id": "p3",
+          "kind": "input",
+          "label": "Parts",
+          "property": "PartsCost",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p4",
+          "kind": "input",
+          "label": "Labour",
+          "property": "LabourCost",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p5",
+          "kind": "input",
+          "label": "Days to repair",
+          "property": "RepairDays",
+          "required": false,
+          "group": "g0"
+        },
+        {
+          "id": "p6",
+          "kind": "textarea",
+          "label": "Inspection notes",
+          "property": "InspectionNotes",
+          "required": false,
+          "group": "g0",
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "approve-the-claim",
+      "stage": "Decide",
+      "step": "Approve the claim",
+      "kind": "approval",
+      "parts": [
+        {
+          "id": "p1",
+          "kind": "input",
+          "label": "Repair estimate",
+          "property": "EstimateTotal",
+          "required": false,
+          "group": "g0",
+          "readOnly": true
+        },
+        {
+          "id": "p2",
+          "kind": "input",
+          "label": "Policy excess",
+          "property": "PolicyExcess",
+          "required": false,
+          "group": "g0",
+          "readOnly": true
+        },
+        {
+          "id": "p3",
+          "kind": "input",
+          "label": "Approved amount",
+          "property": "ApprovedAmount",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p4",
+          "kind": "textarea",
+          "label": "Reason for the decision",
+          "property": "DecisionReason",
+          "required": true,
+          "group": "g0",
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "arrange-the-payment",
+      "stage": "Settle",
+      "step": "Arrange the payment",
+      "kind": "assignment",
+      "parts": [
+        {
+          "id": "p1",
+          "kind": "radio",
+          "label": "Pay to",
+          "property": "PayTo",
+          "required": true,
+          "group": "g0",
+          "wide": true
+        },
+        {
+          "id": "p2",
+          "kind": "input",
+          "label": "Name on the account",
+          "property": "AccountName",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p3",
+          "kind": "date",
+          "label": "Payment date",
+          "property": "PaymentDate",
+          "required": true,
+          "group": "g0"
+        },
+        {
+          "id": "p4",
+          "kind": "input",
+          "label": "Payment reference",
+          "property": "PaymentReference",
+          "required": false,
+          "group": "g0"
+        }
+      ]
+    }
+  ]
+}

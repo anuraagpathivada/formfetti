@@ -1,0 +1,223 @@
+/* My work (src/MyWork.tsx) and the short lists in the new layout's side panel. The page sits in place of the canvas and
+   both side panels; those stay mounted (a running AI answer is kept) but cannot be seen or reached. */
+html .studio.layout-new.is-work > :is(.library-panel, .builder-main, .inspector-panel) { visibility: hidden; }
+html .studio.layout-new.is-work > :is(.library-panel, .builder-main, .inspector-panel) * { visibility: hidden; }
+html .studio .my-work { grid-row: 2; grid-column: 1 / -1; z-index: 20; min-width: 0; min-height: 0; overflow: auto; scrollbar-gutter: stable; background: var(--c-panel); color: var(--c-ink); font-size: var(--fs-ui); }
+html .studio.layout-new.is-work :is(.status-path, .status-meta) { visibility: hidden; }
+html .studio .work-page { container: work / inline-size; zoom: var(--ui-zoom); max-width: 1160px; margin: 0 auto; padding: 16px 32px 32px; }
+html .studio .my-work :is(h1, h2, p) { margin: 0; }
+html .studio .my-work h1 { font-size: var(--fs-page); line-height: 32px; font-weight: 600; outline: none; }
+html .studio .my-work h2 { font-size: var(--fs-title); line-height: 20px; font-weight: 600; margin: 24px 0 12px; }
+html .studio .work-back { margin-left: -8px; padding: 0 8px; max-width: 100%; }
+html .studio .work-back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html .studio .work-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 8px 0 16px; }
+html .studio .work-new { border: 1px solid var(--c-line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+html .studio .work-new h2 { margin: 16px 0 8px; }
+html .studio .work-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+html .studio .work-templates { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 8px; }
+html .studio .work-templates .home-template { width: auto; align-content: start; }
+html .studio .work-templates .template-thumbnail { overflow: hidden; }
+
+/* Tabs and search on one line; they stay while the list scrolls */
+html .studio .work-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 24px; background: var(--c-panel); border-bottom: 1px solid var(--c-line); }
+html .studio .work-bar .panel-tabs { flex: 1; min-width: 0; gap: 24px; margin: 0; padding: 0; border: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+html .studio .work-bar .panel-tabs button { height: 44px; margin: 0; font-size: var(--fs-ui); white-space: nowrap; }
+html .studio .work-search { flex: none; width: 240px; margin: 0; }
+html .studio .work-search input { font-size: var(--fs-ui); }
+html .studio .work-body { padding-top: 16px; }
+html .studio .work-lead { color: var(--c-2); }
+html .studio .work-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+html .studio .work-filters .field-help { margin: 0 0 0 8px; }
+html .studio .work-select { display: block; margin: 0; }
+html .studio .work-select select { width: auto; max-width: 280px; height: var(--ctl-h); font-size: var(--fs-ui); }
+
+/* Lists */
+html .studio .work-under { display: none; }
+html .studio .work-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+html .studio .work-table th { height: 32px; padding: 0 12px 0 0; text-align: left; font-size: var(--fs-meta); font-weight: 500; color: var(--c-2); border-bottom: 1px solid var(--c-line); }
+html .studio .work-table td { height: 44px; padding: 0 12px 0 0; border-bottom: 1px solid var(--c-line); color: var(--c-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html .studio .work-table tbody tr:not(.work-inside):hover { background: var(--c-hover); }
+html .studio .work-table tr.current td:first-child { box-shadow: inset 2px 0 0 var(--c-blue); }
+html .studio .work-table :is(td, th):first-child { padding-left: 12px; }
+html .studio .work-table .work-when { font-variant-numeric: tabular-nums; }
+html .studio .work-designs .work-table th:nth-child(1) { width: 34%; }
+html .studio .work-designs .work-table th:nth-child(3) { width: 180px; }
+html .studio .work-designs .work-table th:nth-child(4) { width: 116px; }
+html .studio .work-designs .work-table th:nth-child(5) { width: 132px; }
+html .studio .work-cases .work-table th:nth-child(3) { width: 116px; }
+html .studio .work-published .work-table th:nth-child(1) { width: 40%; }
+html .studio .work-published .work-table th:nth-child(4) { width: 204px; }
+html .studio .work-published .work-table th:nth-child(5) { width: 116px; }
+html .studio .my-work select { appearance: none; border: 1px solid var(--c-control); border-radius: 6px; color: var(--c-ink); font-family: var(--c-font); cursor: pointer;
+  background: var(--c-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808080' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center; padding: 0 32px 0 12px; text-overflow: ellipsis; }
+html .studio .my-work select:hover { border-color: var(--c-2); }
+html .studio .my-work select option { background: var(--c-panel); color: var(--c-ink); }
+/* In a row the project reads as text until it is pointed at. */
+html .studio .work-table select { width: 100%; height: var(--ctl-h-sm); min-height: 0; font-size: var(--fs-ui); padding-left: 8px; margin-left: -8px; border-color: transparent; background-color: transparent; color: var(--c-body); }
+html .studio .work-open { max-width: 100%; height: 32px; padding: 0; border: 0; background: none; color: var(--c-ink); font: 500 var(--fs-ui)/20px var(--c-font); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; cursor: pointer; }
+html .studio .work-open:hover { color: var(--c-blue-text, var(--c-blue)); text-decoration: underline; }
+html .studio .work-note { margin-left: 8px; font-size: var(--fs-meta); color: var(--c-2); }
+html .studio .work-designs tr.current .work-open { max-width: calc(100% - 72px); }
+html .studio .work-actions { text-align: right; }
+html .studio .work-table td.work-actions { padding-right: 4px; overflow: visible; }
+html .studio .work-actions .icon-button { width: 32px; height: 32px; display: inline-grid; place-items: center; vertical-align: middle; border: 0; background: none; color: var(--c-body); border-radius: 6px; }
+html .studio .work-actions .icon-button:hover { background: var(--c-press); color: var(--c-ink); }
+html .studio .work-actions .icon-button[aria-pressed=true] { color: var(--c-blue-text, var(--c-blue)); }
+html .studio .work-actions .button { margin-left: 4px; }
+html .studio .work-actions .button.danger { color: var(--c-red-text); }
+html .studio .work-pager { display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 12px 0; color: var(--c-2); font-variant-numeric: tabular-nums; }
+html .studio .work-pager span { margin-right: 8px; }
+html .studio .work-pager .icon-button { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--c-line); border-radius: 6px; background: var(--c-panel); color: var(--c-ink); }
+html .studio .work-pager .icon-button:disabled { opacity: .4; }
+html .studio .work-empty { display: grid; justify-items: center; gap: 12px; padding: 64px 0; color: var(--c-2); }
+html .studio .work-extras:not(:empty) { margin-top: 24px; max-width: 560px; }
+
+/* Shell and component cards */
+html .studio .work-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+html .studio .work-cards .section-card { position: relative; }
+html .studio .work-cards .section-thumb { height: 163px; }
+html .studio .work-cards .section-thumb-inner { transform: scale(.3); }
+html .studio .work-cards .section-card strong { font-size: var(--fs-ui); }
+html .studio .work-cards .section-card small { font-size: var(--fs-meta); }
+html .studio .work-library { display: grid; gap: 24px; }
+html .studio .work-library .catalogue-group { padding: 0; border: 0; }
+html .studio .work-library :is(.library-list, .saved-list) { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin: 12px 0 0; }
+html .studio .work-library :is(.library-item, .saved-list li) { border: 1px solid var(--c-line); border-radius: 8px; padding: 12px; margin: 0; }
+html .studio .work-library .library-new { width: auto; margin: 8px 0 0; }
+html .studio .work-library .saved-actions .button { border: 1px solid var(--c-line); }
+html .studio .work-library .section-eyebrow { font-size: var(--fs-title); font-weight: 600; color: var(--c-ink); justify-content: flex-start; gap: 8px; margin: 0; padding: 0; }
+html .studio .work-library .field-help { font-size: var(--fs-meta); }
+html .studio .work-library .library-actions { margin-top: 4px; }
+
+/* Published: a row per component, its releases inside */
+html .studio .published-full { padding: 0; border: 0; }
+html .studio .published-full .section-eyebrow { display: none; }
+html .studio .published-full > .field-help, html .studio .published-full :is(.published-check, .work-filters) .field-help { font-size: var(--fs-meta); }
+html .studio .published-full .published-check { min-height: 32px; margin: 0 0 4px; }
+html .studio .published-full .published-check .button { border: 1px solid var(--c-line); }
+html .studio .published-full .published-promotion { margin: 8px 0 16px; }
+html .studio .published-full .work-table td:first-child { white-space: nowrap; }
+html .studio .published-full .published-head { display: inline-flex; max-width: 100%; height: 32px; font-size: var(--fs-ui); vertical-align: middle; }
+html .studio .published-full .work-table > tbody > tr:not(.work-inside) > td:first-child:has(.work-note) .published-head { max-width: calc(100% - 84px); }
+html .studio .published-full .work-table > tbody > tr > td .published-badge { font-size: var(--fs-ui); }
+html .studio .published-full .work-inside > td { height: auto; padding: 8px 12px 12px 32px; white-space: normal; background: var(--c-hover); }
+html .studio .published-full .library-list { margin: 0; }
+
+/* Side panel: the latest few, then the way to the rest */
+html .studio.layout-new .side-heading { margin: 16px 0 4px; font-size: var(--fs-meta); font-weight: 500; color: var(--c-2); }
+html .studio.layout-new .new-design { width: 100%; margin: 0; justify-content: center; }
+/* The latest components: one line each */
+html .studio.layout-new .library-list.is-short .library-item { display: flex; align-items: center; gap: 8px; min-height: 36px; padding-top: 0; padding-bottom: 0; }
+html .studio.layout-new .library-list.is-short .library-item-head { flex: 1; min-width: 0; }
+html .studio.layout-new .library-list.is-short .library-badge { display: none; }
+html .studio.layout-new .library-list.is-short .library-actions { margin: 0; }
+html .studio.layout-new .see-all { display: grid; gap: 8px; margin: 12px 0 0; }
+html .studio.layout-new .see-all .button { width: 100%; justify-content: center; }
+html .studio.layout-new .library-panel .shell-gallery { padding: 0 12px; }
+html .studio.layout-new .shell-gallery .shell-heading { margin: 8px 0; }
+html .studio.layout-new .catalogue-group + .see-all { margin: 12px; }
+html .studio .home-more { align-self: center; }
+
+/* By the page's own width, so larger text sizes fold it too */
+@container work (max-width: 860px) {
+  html .studio .my-work .work-wide { display: none; }
+  html .studio .work-designs .work-table th:nth-child(1), html .studio .work-published .work-table th:nth-child(1) { width: auto; }
+  html .studio .work-designs .work-table th:nth-child(3) { width: 148px; }
+  html .studio .work-designs .work-table th:nth-child(4) { width: 92px; }
+  html .studio .work-bar { flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 8px; }
+  html .studio .work-bar .panel-tabs { flex: none; border-bottom: 1px solid var(--c-line); margin-bottom: 8px; }
+  html .studio .work-search { width: auto; }
+}
+@container work (max-width: 520px) {
+  html .studio .my-work .work-mid { display: none; }
+  html .studio .work-under { display: block; padding-bottom: 6px; }
+  html .studio .work-under select { width: auto; max-width: 100%; }
+  html .studio .my-work .work-when, html .studio .work-designs .work-table th:nth-child(4), html .studio .work-published .work-table th:nth-child(5) { display: none; }
+  html .studio .work-table th:last-child:not(.work-wide) { width: 112px; }
+  html .studio .work-bar .panel-tabs { gap: 16px; }
+}
+@media (max-width: 767px) { html .studio .work-page { padding: 12px 16px 24px; } }
+html .studio :is(.backup-list li .backup-confirm, .library-confirm) { display: inline-flex; flex: none; flex-direction: row; gap: 8px; }
+html .studio .backup-confirm button:last-child { min-width: 64px; justify-content: center; }
+/* Backups at the end of the page: a heading like the others, with its button beside it (2026-12-30). */
+html .studio .work-extras .layers-heading { justify-content: flex-start; align-items: center; gap: 12px; margin: 0; padding: 0; font: 600 var(--fs-title)/20px var(--c-font); color: var(--c-ink); }
+
+.work-file-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.work-file-found { margin-top: 12px; }
+/* The team folder: three short lists, one line per item (src/TeamFolderPanel.tsx). */
+.team-folder code { font-size: var(--fs-meta); overflow-wrap: anywhere; }
+.team-list h4 { margin: 8px 0 4px; font: 600 var(--fs-ui)/20px var(--c-font); color: var(--c-ink); }
+.team-list ul { display: grid; gap: 4px; max-height: 320px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.team-list li { display: flex; align-items: center; gap: 12px; }
+.team-list li span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.team-list li small { color: var(--c-body); font-size: var(--fs-meta); }
+html .studio .team-both select { width: auto; height: 32px; min-height: 32px; }
+.team-both { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; max-width: 520px; }
+/* New → From your AI tool (src/OwnToolScreens.tsx). */
+html .studio .own-screens { margin-top: 16px; display: grid; gap: 8px; }
+html .studio .own-screens h2, html .studio .own-screens h3, html .studio .own-screens h4, html .studio .own-screens p, html .studio .own-screens ul { margin: 0; }
+html .studio .own-screens-head { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+html .studio .own-screen-list { list-style: none; padding: 0; display: grid; gap: 16px; }
+html .studio .own-screen { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; padding-top: 16px; border-top: 1px solid var(--c-line); }
+html .studio .own-screen-pic { height: 200px; overflow: hidden; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-hover); }
+html .studio .own-screen-text { display: grid; gap: 8px; align-content: start; justify-items: start; min-width: 0; overflow-wrap: anywhere; }
+html .studio .own-screens-head h3 { font-size: var(--fs-title); }
+html .studio .own-screen-text h4 { font-size: var(--fs-title); font-weight: 600; }
+html .studio .figma-form { display: grid; gap: 16px; max-width: 560px; margin: 8px 0 16px; }
+html .studio .figma-form .field-label { margin: 0; gap: 4px; font-size: var(--fs-ui); line-height: 20px; color: var(--c-ink); }
+html .studio .figma-form > div { display: grid; gap: 4px; justify-items: start; }
+html .studio .figma-form input { width: 100%; }
+html .studio .figma-form .field-help { margin: 0; font-weight: 400; }
+html .studio .masked-input { -webkit-text-security: disc; }
+html .studio .masked-input:placeholder-shown { -webkit-text-security: none; }
+html .studio .own-screen-text h3 { font-size: var(--fs-title); font-weight: 600; outline: none; }
+html .studio .figma-notes { padding: 0; display: grid; gap: 4px; }
+html .studio .own-screen-label { color: var(--c-2); }
+html .studio .own-screen-text small { color: var(--c-2); font-size: var(--fs-meta); }
+html .studio .own-screen-text li { margin-left: 16px; list-style: disc; }
+html .studio .own-change, html .studio .own-change section { display: grid; gap: 8px; }
+html .studio .own-change { gap: 16px; }
+html .studio .own-change section { justify-items: start; min-width: 0; }
+html .studio .own-change section section { gap: 4px; }
+html .studio .own-change :is(h3, h4, p, ul) { margin: 0; overflow-wrap: anywhere; }
+html .studio .own-change h3 { font-size: var(--fs-title); font-weight: 600; }
+html .studio .own-change h4 { font-size: var(--fs-meta); font-weight: 600; }
+html .studio .own-change li { margin-left: 16px; list-style: disc; }
+html .studio .own-change ul { padding: 0; }
+html .studio .own-change .field-label { width: 100%; }
+html .studio .own-change textarea { min-height: 64px; }
+html .studio.layout-new .right-body .ai-tabs svg { display: none; }
+html .studio .own-change .own-tool-ask { width: 100%; flex-wrap: wrap; }
+html .studio .own-change .own-tool-ask code { flex-basis: 100%; }
+html .studio .own-change .own-screen-pic { width: 100%; height: auto; min-height: 120px; max-height: 480px; }
+/* The own AI tool in all its places (src/OwnToolConnect.tsx). */
+html .studio .own-connect { width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--c-line); border-radius: 8px; }
+html .studio .own-connect summary { font-weight: 600; cursor: pointer; }
+html .studio .own-connect.own-connect > :not(summary) { margin: 8px 0 0; }
+html .studio .own-screens > .own-connect { margin-bottom: 8px; }
+html .studio .own-connect .segmented-control { display: inline-flex; max-width: 100%; }
+html .studio .own-connect .segmented-control button { padding: 0 12px; }
+html .studio :is(.own-shared, .own-components) { display: grid; gap: 8px; }
+html .studio .own-shared { margin-top: 8px; }
+html .studio .own-shared h3 { font-size: var(--fs-title); }
+html .studio :is(.own-shared, .own-components) :is(p, ul) { margin: 0; }
+html .studio :is(.own-shared, .own-components) ul { padding: 0; list-style: none; }
+html .studio :is(.own-shared, .own-components) li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--c-line); }
+html .studio :is(.own-shared, .own-components) li span { display: grid; min-width: 0; overflow-wrap: anywhere; }
+html .studio :is(.own-shared, .own-components) li small { color: var(--c-2); font-size: var(--fs-meta); }
+@media (max-width: 720px) { html .studio .own-screen { grid-template-columns: minmax(0, 1fr); } }
+
+/* All case types together (src/RedesignApplication.tsx). */
+html .studio .application-redesign, html .studio .application-redesign > section { display: grid; gap: 12px; }
+html .studio .application-redesign { gap: 24px; max-width: 880px; }
+html .studio .application-redesign :is(h3, p, ul) { margin: 0; }
+html .studio .application-redesign h3 { font-size: var(--fs-title); line-height: 24px; font-weight: 600; }
+html .studio .app-types { padding: 0; list-style: none; border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-panel); }
+html .studio .app-types > li > .field-help { margin: 0; }
+html .studio .app-types > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; }
+html .studio .app-types > li + li { border-top: 1px solid var(--c-line); }
+html .studio .app-missing { padding-left: 24px; }
+html .studio .app-types .check-label { margin: 0; overflow-wrap: anywhere; }
+html .studio .app-look { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+html .studio .app-next { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+@media (max-width: 640px) { html .studio .app-types > li { grid-template-columns: minmax(0, 1fr) auto; } html .studio .app-types > li { row-gap: 0; } html .studio .app-types > li > .field-help { grid-column: 1; grid-row: 2; padding-left: 24px; } html .studio .app-types > li > .app-next { grid-column: 1 / -1; justify-content: flex-start; } }

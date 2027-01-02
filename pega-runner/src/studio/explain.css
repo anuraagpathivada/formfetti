@@ -1,0 +1,25 @@
+/* "Explain fields" (ExplainField.tsx). Only drawn while it is on: nothing here touches a field when it is off. */
+.sr-explain-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font-size: 13px; }
+.sr-explain-toggle { height: 28px; padding: 0 12px; font-size: 13px; border: 1px solid var(--sc-border, #d4d4d8); border-radius: 6px; background: var(--sc-background, #fff); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.sr-explain-toggle[aria-pressed='true'] { border-color: var(--sc-primary, #6d28d9); background: var(--sc-primary, #6d28d9); color: var(--sc-primary-foreground, #fff); }
+.sr-explain-field { position: relative; }
+.sr-explain-field > .sr-why { position: absolute; top: 0; right: 0; z-index: 2; }
+.sr-why-host { margin-top: 4px; }
+.sr-why { display: inline-block; position: relative; }
+.sr-why-button { min-width: 24px; min-height: 24px; padding: 2px 8px; border: 1px solid var(--sc-primary, #6d28d9); border-radius: 999px; background: var(--sc-background, #fff); color: var(--sc-primary, #6d28d9); font: 600 12px/18px system-ui, sans-serif; cursor: pointer; }
+.sr-why-button:focus-visible, .sr-explain-toggle:focus-visible, .sr-why-close:focus-visible { outline: 2px solid var(--sc-ring, #6d28d9); outline-offset: 2px; }
+.sr-why-card { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; width: min(340px, 86vw); padding: 12px; border: 1px solid var(--sc-border, #d4d4d8); border-radius: 10px; background: var(--sc-popover, #fff); color: var(--sc-popover-foreground, #18181b); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); font: 13px/1.45 system-ui, sans-serif; text-align: left; }
+.sr-why-card:focus { outline: none; }
+.sr-why-title { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin: 0 0 8px; }
+.sr-why-title code { font-size: 12px; color: var(--sc-muted-foreground, #52525b); }
+.sr-why-facts { display: grid; gap: 8px; margin: 0; }
+.sr-why-fact dt { font-weight: 600; }
+.sr-why-fact dd { margin: 0; }
+.sr-why-fact ul { margin: 2px 0 0; padding-left: 18px; }
+.sr-why-meta { margin: 8px 0 0; color: var(--sc-muted-foreground, #52525b); overflow-wrap: anywhere; }
+.sr-why-close { min-height: 24px; margin-top: 8px; padding: 2px 10px; border: 1px solid var(--sc-border, #d4d4d8); border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.sr-explain-hidden { margin: 12px 0 0; padding: 8px 12px; border: 1px dashed var(--sc-border, #a1a1aa); border-radius: 8px; font-size: 13px; }
+.sr-explain-hidden-title { margin: 0 0 4px; font-weight: 600; }
+.sr-explain-hidden ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.sr-explain-hidden li, .sr-explain-hidden-field { display: flex; align-items: center; gap: 8px; }
+.sr-explain-hidden-field { padding: 4px 8px; border: 1px dashed var(--sc-border, #a1a1aa); border-radius: 8px; font-size: 13px; color: var(--sc-muted-foreground, #52525b); }

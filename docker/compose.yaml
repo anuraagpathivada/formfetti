@@ -1,0 +1,31 @@
+# One person's studio in a container: docker compose -f docker/compose.yaml up --build
+# Open the "link-browser" link the studio prints in the log (once per browser; docker compose logs studio). Ports are published on this computer's 127.0.0.1 only: never on the network.
+services:
+  studio:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file:
+      - path: ../.env.local
+        required: false
+    ports:
+      - "127.0.0.1:5173:5173"   # the studio
+      - "127.0.0.1:3502:3502"   # runner, Pega Infinity 25.1
+      - "127.0.0.1:3503:3503"   # runner, Pega Infinity 26.1
+      - "127.0.0.1:8888:8888"   # Pega's authoring tool sign-in callback (Set up in Pega)
+    volumes:                    # dependencies and Pega's packages, downloaded on the first start, kept across restarts
+      - studio-modules:/app/node_modules
+      - runner-modules:/app/pega-runner/node_modules
+      - runner26-modules:/app/pega-runner/sdk26/node_modules
+      - publish-modules:/app/.publish-modules
+      - pega-vendor:/app/.pega-vendor
+      - authoring-state:/app/.studio-authoring
+      - activity-logs:/app/logs   # the activity log's rolling files
+volumes:
+  studio-modules:
+  runner-modules:
+  runner26-modules:
+  publish-modules:
+  pega-vendor:
+  authoring-state:
+  activity-logs:

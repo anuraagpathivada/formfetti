@@ -1,0 +1,40 @@
+name: Something does not work
+description: Tell us what broke
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Everyone can read this. Leave out your Pega server's address, client IDs, tokens, operator names and customer data."
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - "The studio on my own computer"
+        - "A studio hosted for a team"
+        - "Run in Pega (the runner)"
+        - "A published component in Pega"
+        - "An exported app"
+        - "The documentation"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Pega Infinity version and patch
+      description: "For example 26.1.2. Write none if Pega was not connected."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: "The steps, and the exact message if there was one."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: false

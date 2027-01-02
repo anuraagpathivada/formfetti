@@ -1,0 +1,20 @@
+name: Pega versions
+# Components published to Pega use Pega's recommended versions (starter template + Cosmos patch tags on npm). Pega moves
+# those tags now and then, so this runs on a schedule and by hand, not on every pull request.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check:pega-versions

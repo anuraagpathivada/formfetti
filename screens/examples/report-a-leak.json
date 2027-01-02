@@ -1,0 +1,41 @@
+{
+  "name": "Report a leak",
+  "about": "A tenant reports a water leak. What is urgent comes first; the contact details are short and at the end.",
+  "for": "step",
+  "theme": "neutral",
+  "parts": [
+    { "kind": "text", "text": "It takes about three minutes. Turn the water off first if you can." },
+    {
+      "kind": "card",
+      "name": "The leak",
+      "children": [
+        { "kind": "heading", "variant": "section", "text": "The leak" },
+        {
+          "kind": "row",
+          "columns": 2,
+          "children": [
+            { "kind": "select", "text": "Room", "detail": "Kitchen\nBathroom\nBedroom\nLiving room\nOutside", "property": "LeakRoom", "required": true },
+            { "kind": "date", "text": "First noticed", "property": "LeakNoticedOn", "required": true }
+          ]
+        },
+        { "kind": "radio", "text": "Is the water still running?", "detail": "Yes\nNo, I turned it off\nNot sure", "property": "WaterStatus", "required": true },
+        { "kind": "textarea", "text": "What can you see?", "property": "LeakDescription" }
+      ]
+    },
+    {
+      "kind": "card",
+      "name": "How to reach you",
+      "children": [
+        { "kind": "heading", "variant": "section", "text": "How to reach you" },
+        {
+          "kind": "row",
+          "columns": 2,
+          "children": [
+            { "kind": "input", "text": "Phone number", "property": "ContactPhone", "required": true, "options": { "type": "phone" } },
+            { "kind": "input", "text": "Email", "property": "ContactEmail", "options": { "type": "email" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

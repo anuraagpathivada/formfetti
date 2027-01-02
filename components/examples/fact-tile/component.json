@@ -1,0 +1,12 @@
+{
+  "name": "Fact tile",
+  "description": "A tile with a label, one large value from the case and a short note under it.",
+  "kind": "template",
+  "settings": [
+    { "key": "label", "label": "Label", "type": "text", "default": "Policy number" },
+    { "key": "fact", "label": "Value", "type": "property", "pegaType": "Text", "default": "PolicyNumber" },
+    { "key": "note", "label": "Note", "type": "text", "default": "Checked with the customer" },
+    { "key": "accent", "label": "Accent", "type": "colour", "default": "primary" }
+  ],
+  "sample": { "fact": "MC-204-118" }
+}

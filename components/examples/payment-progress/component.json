@@ -1,0 +1,18 @@
+{
+  "name": "Payment progress",
+  "description": "Shows how much of an amount has been paid: a bar, the two amounts and the percentage. It reads two Pega properties and writes none.",
+  "kind": "react",
+  "settings": [
+    { "key": "label", "label": "Label", "type": "text", "default": "Paid so far" },
+    { "key": "noTotal", "label": "Text when there is no total", "type": "text", "default": "No amount agreed yet" },
+    { "key": "currency", "label": "Currency", "type": "select", "choices": ["GBP", "EUR", "USD"], "default": "GBP" },
+    { "key": "paid", "label": "Amount paid", "type": "property", "pegaType": "Decimal", "default": "AmountPaid" },
+    { "key": "total", "label": "Total amount", "type": "property", "pegaType": "Decimal", "default": "TotalPayout" }
+  ],
+  "sample": { "paid": 700, "total": 1400 },
+  "states": [
+    { "name": "Nothing paid", "shows": "An empty bar and 0%", "values": { "paid": 0, "total": 1400 } },
+    { "name": "Paid in full", "shows": "A full bar in the success colour", "values": { "paid": 1400, "total": 1400 } },
+    { "name": "No total yet", "shows": "One line of text instead of the bar", "values": { "paid": "", "total": "" } }
+  ]
+}

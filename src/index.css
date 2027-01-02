@@ -1,0 +1,40 @@
+@layer theme, base, studio, components, utilities;
+@import "./fonts.css" layer(studio);
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./styles.css" layer(studio);
+@import "./chrome.css" layer(studio);
+
+/* shadcn tokens are prefixed with --sc- so they don't clash with the studio chrome variables. */
+@theme inline {
+  --color-background: var(--sc-background);
+  --color-foreground: var(--sc-foreground);
+  --color-card: var(--sc-card);
+  --color-card-foreground: var(--sc-card-foreground);
+  --color-popover: var(--sc-popover);
+  --color-popover-foreground: var(--sc-popover-foreground);
+  --color-primary: var(--sc-primary);
+  --color-primary-foreground: var(--sc-primary-foreground);
+  --color-secondary: var(--sc-secondary);
+  --color-secondary-foreground: var(--sc-secondary-foreground);
+  --color-muted: var(--sc-muted);
+  --color-muted-foreground: var(--sc-muted-foreground);
+  --color-accent: var(--sc-accent);
+  --color-accent-foreground: var(--sc-accent-foreground);
+  --color-destructive: var(--sc-destructive);
+  --color-success: var(--sc-success);
+  --color-warning: var(--sc-warning);
+  --color-border: var(--sc-border);
+  --color-input: var(--sc-input);
+  --color-ring: var(--sc-ring);
+  --radius-xl: calc(var(--sc-radius) + 4px);
+  --radius-lg: var(--sc-radius);
+  --radius-md: calc(var(--sc-radius) - 2px);
+  --radius-sm: calc(var(--sc-radius) - 4px);
+}
+
+/* Minimal preflight for themed content only, so the studio chrome is unaffected. */
+@layer base {
+  .sc-scope, .sc-scope *, [data-radix-popper-content-wrapper] * { border-color: var(--sc-border); }
+  .sc-scope { color: var(--sc-foreground); }
+}

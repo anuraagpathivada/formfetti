@@ -1,0 +1,82 @@
+name: CI
+# Docs-only pushes skip CI, a newer push cancels the run before it, and the Windows checks live in windows.yml (weekly
+# and on Windows-sensitive changes). Pega's moving npm tags are checked by pega-versions.yml on a schedule, so a pull
+# request is not refused for a tag Pega moved that day.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+  pull_request:
+    paths-ignore: ['docs/**', '**/*.md']
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Pega's packages for the publisher, so its sandbox tests run here (they are skipped only on a machine without them).
+      - run: npm run setup:publish
+      # Unit tests, type-check and production build.
+      - run: npm run check
+      # Every template at Desktop, Tablet and Mobile: nothing may overflow or overlap (uses the runner's Google Chrome).
+      - run: npm run audit:layout
+      # Launcher smoke test: npm start's studio answers, AI endpoints guard their origin, then everything stops.
+      - run: node scripts/smoke-dev.mjs studio
+      # The local Publish to Pega bundling path: Pega's packages in .publish-modules, temporary workspace, bundler, cleanup.
+      - run: node --experimental-strip-types scripts/verify-publish-local.ts 26
+
+  # Both runners as they are deployed: production webpack builds. The 25.1 build type-checks every file (ts-loader), so
+  # a type error that only Cosmos 8 / React SDK 25.1 reports is caught here, not at the next online deploy; the 26.1
+  # build (transpile-only) catches broken imports. Then the runner tests for both versions.
+  runner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            pega-runner/package-lock.json
+            pega-runner/sdk26/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: pega-runner
+      - run: npm ci
+        working-directory: pega-runner/sdk26
+      - run: npx webpack --mode=production
+        working-directory: pega-runner
+      - run: npx webpack --mode=production --env sdk=26
+        working-directory: pega-runner
+      - run: npm run test:runner
+
+  # Supabase migrations + isolation tests (who may see and change which team data) on a throwaway Postgres.
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/test-db.mjs
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres

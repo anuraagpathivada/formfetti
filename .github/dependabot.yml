@@ -1,0 +1,41 @@
+# Version updates follow docs/version-policy.md:
+# - the studio (standalone, group 2) takes the latest versions;
+# - the runners are Pega's React SDK app (group 3): no major jumps of Pega's packages or React, they move with Pega's SDK;
+# - packages of components published INTO Pega (group 1) are pinned in scripts/publish-packages.mjs, not in a
+#   package.json, and checked by `npm run check:pega-versions` in CI instead.
+# PAUSED (user, 2026-11-17, to save GitHub Actions minutes): open-pull-requests-limit 0 everywhere stops new version
+# update PRs. To resume: the limits were 5 (/), 3 (/pega-runner), 3 (/pega-runner/sdk26), default for github-actions.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 0
+    groups:
+      minor-and-patch: { update-types: [minor, patch] }
+  - package-ecosystem: npm
+    directory: /pega-runner
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "@pega/*"
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      - dependency-name: react
+        update-types: [version-update:semver-major]
+      - dependency-name: react-dom
+        update-types: [version-update:semver-major]
+  - package-ecosystem: npm
+    directory: /pega-runner/sdk26
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "@pega/*"
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      - dependency-name: react
+        update-types: [version-update:semver-major]
+      - dependency-name: react-dom
+        update-types: [version-update:semver-major]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 0

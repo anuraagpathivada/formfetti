@@ -1,0 +1,43 @@
+node_modules
+dist/
+*.tsbuildinfo
+*.local
+.studio-backups/
+.vercel/
+.vercel-docs/
+.vercel-publisher
+.vercel-runner-*/
+.vercel-publish-cache/
+.publish-modules
+
+# Locally installed agent skills (third-party; installed per machine with npx skills add)
+.agents/
+.claude/skills/
+.claude/launch.json
+skills-lock.json
+.feedback/
+.video/
+.studio-authoring/
+.studio-local/
+.publish-dialogs/
+
+.db-backups/
+docs/videos/
+
+# Components written by the publisher / verify:dx (bundle-template.mjs); only the folder notes are tracked.
+pega-runner/src/components/custom-constellation/*/*/
+logs/
+.pega-vendor
+.release-runs/
+# B08 live evidence is written mid-run; Tailwind v4 rescans every non-ignored file and the studio dev server
+# reloads the page (gate stop on ?t=, 2026-12-18). Commit the finished evidence with git add -f.
+/docs/qa/release-setup-live/b08/
+.DS_Store
+.studio-dev.log
+# Components people build with their own AI tool (components/README.md), and the import files the check writes.
+/components/mine/
+*.formfetti.json
+# Briefs and plans for redesigning a case type with your own AI tool (redesigns/README.md).
+/redesigns/mine/
+# Screens from your own AI tool
+/screens/mine/
